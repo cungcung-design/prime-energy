@@ -4,13 +4,11 @@ import { Icon } from "@/components/icon";
 import { ProductCard } from "@/components/product-card";
 import { SectionLabel } from "@/components/section-label";
 import { products } from "@/lib/content";
-import { useEffect, useRef } from "react";
+import { type RefObject, useEffect, useRef } from "react";
 
 const interactive = "button, input, select, textarea, label, a";
 
-function useHorizontalCarousel<T extends HTMLElement>() {
-  const ref = useRef<T>(null);
-
+function useHorizontalCarousel<T extends HTMLElement>(ref: RefObject<T | null>) {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -129,13 +127,12 @@ function useHorizontalCarousel<T extends HTMLElement>() {
       el.removeEventListener("lostpointercapture", onUp);
       el.removeEventListener("click", onClick, true);
     };
-  }, []);
-
-  return ref;
+  }, [ref]);
 }
 
 export function Flavors() {
-  const scroller = useHorizontalCarousel<HTMLDivElement>();
+  const scroller = useRef<HTMLDivElement>(null);
+  useHorizontalCarousel(scroller);
 
   useEffect(() => {
     const el = scroller.current;

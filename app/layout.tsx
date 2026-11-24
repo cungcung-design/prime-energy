@@ -1,6 +1,7 @@
 import { StoreFrame } from "@/components/store-frame";
 import type { Metadata } from "next";
 import { Barlow_Condensed, IBM_Plex_Mono, Inter } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
 
 const barlow = Barlow_Condensed({
@@ -38,7 +39,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${barlow.variable} ${inter.variable} ${plex.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-ink font-sans text-paper" suppressHydrationWarning>
-        <StoreFrame>{children}</StoreFrame>
+        <Suspense fallback={<div className="min-h-screen bg-ink" />}>
+          <StoreFrame>{children}</StoreFrame>
+        </Suspense>
       </body>
     </html>
   );

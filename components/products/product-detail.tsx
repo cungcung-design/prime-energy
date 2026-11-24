@@ -88,7 +88,6 @@ export function ProductDetail({ slug }: { slug: string }) {
     setImageIndex(0);
     setDragX(0);
     setImageDragging(false);
-    imageSwipe.current = { x: 0, y: 0, pointer: -1, axis: "" };
     setQty(1);
     setAdded(false);
     setReviews([]);
@@ -104,6 +103,10 @@ export function ProductDetail({ slug }: { slug: string }) {
     setUnitPrice(32);
     setInStock(flavor.available);
   }
+
+  useEffect(() => {
+    imageSwipe.current = { x: 0, y: 0, pointer: -1, axis: "" };
+  }, [slug]);
 
   useEffect(() => {
     document.title = `${flavor.name} — PRIME`;
